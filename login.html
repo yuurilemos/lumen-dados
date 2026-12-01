@@ -15,26 +15,97 @@
     </div>
   </header>
 
-  <main class="secao">
-    <div class="container estreito">
-      <h1>Entrar</h1>
-      <form data-sucesso="Login simulado com sucesso (protótipo)." novalidate>
-        <div class="campo">
-          <label for="email">E-mail</label>
-          <input id="email" type="email" required>
-          <span class="erro">Informe um e-mail válido.</span>
+  <main class="auth">
+
+    <!-- Lado esquerdo: apresentação -->
+    <aside class="auth-lado">
+      <h1>Área do cliente</h1>
+      <p>Acompanhe seus painéis e envie novas planilhas para tratamento.</p>
+      <ul class="beneficios">
+        <li>Painéis de vendas sempre atualizados</li>
+        <li>Envio seguro de planilhas</li>
+        <li>Recomendações para o seu negócio</li>
+      </ul>
+      <img src="img/login.svg" alt="Painel de vendas com gráfico de barras e uma promoção sugerida para o mês de menor venda">
+    </aside>
+
+    <!-- Lado direito: entrar e criar conta -->
+    <section class="auth-form">
+      <div class="cartao auth-caixa">
+
+        <div class="abas" role="tablist">
+          <button class="ativo" role="tab" aria-selected="true"  data-painel="aba-entrar">Entrar</button>
+          <button              role="tab" aria-selected="false" data-painel="aba-cadastro">Criar conta</button>
         </div>
-        <div class="campo">
-          <label for="senha">Senha</label>
-          <input id="senha" type="password" required minlength="8">
-          <span class="erro">A senha precisa ter pelo menos 8 caracteres.</span>
+
+        <!-- ENTRAR -->
+        <div class="painel ativo" id="aba-entrar" role="tabpanel">
+          <h2>Bem-vindo de volta</h2>
+          <form data-sucesso="Login simulado com sucesso (protótipo, nada foi enviado)." novalidate>
+            <div class="campo">
+              <label for="entrar-email">E-mail</label>
+              <input id="entrar-email" type="email" required autocomplete="username">
+              <span class="erro">Informe um e-mail válido.</span>
+            </div>
+            <div class="campo">
+              <label for="entrar-senha">Senha</label>
+              <input id="entrar-senha" type="password" required minlength="8" autocomplete="current-password">
+              <span class="erro">A senha precisa ter pelo menos 8 caracteres.</span>
+            </div>
+            <div class="opcoes">
+              <label><input type="checkbox" class="mostrar-senha" data-alvo="entrar-senha"> Mostrar senha</label>
+              <a href="#">Esqueci minha senha</a>
+            </div>
+            <button class="botao verde grande" type="submit">Entrar</button>
+            <div class="aviso" role="status"></div>
+          </form>
         </div>
-        <button class="botao verde" type="submit">Entrar</button>
-        <div class="aviso" role="status"></div>
-      </form>
-    </div>
+
+        <!-- CRIAR CONTA -->
+        <div class="painel" id="aba-cadastro" role="tabpanel">
+          <h2>Crie sua conta</h2>
+          <form data-sucesso="Conta criada com sucesso (protótipo, nada foi salvo)." novalidate>
+            <div class="campo">
+              <label for="cad-nome">Nome completo</label>
+              <input id="cad-nome" required minlength="3" autocomplete="name">
+              <span class="erro">Informe seu nome (mínimo de 3 letras).</span>
+            </div>
+            <div class="campo">
+              <label for="cad-empresa">Empresa (opcional)</label>
+              <input id="cad-empresa" autocomplete="organization">
+            </div>
+            <div class="campo">
+              <label for="cad-email">E-mail</label>
+              <input id="cad-email" type="email" required autocomplete="email">
+              <span class="erro">Informe um e-mail válido.</span>
+            </div>
+            <div class="campo">
+              <label for="cad-senha">Senha</label>
+              <input id="cad-senha" type="password" required minlength="8" autocomplete="new-password">
+              <span class="erro">A senha precisa ter pelo menos 8 caracteres.</span>
+            </div>
+            <div class="campo">
+              <label for="cad-senha2">Confirmar senha</label>
+              <input id="cad-senha2" type="password" required autocomplete="new-password">
+              <span class="erro">As senhas precisam ser iguais.</span>
+            </div>
+            <div class="opcoes">
+              <label><input type="checkbox" class="mostrar-senha" data-alvo="cad-senha,cad-senha2"> Mostrar senhas</label>
+            </div>
+            <div class="marcar">
+              <input id="cad-termos" type="checkbox" required>
+              <label for="cad-termos">Concordo com o tratamento dos meus dados conforme a LGPD.</label>
+              <span class="erro">É necessário concordar para criar a conta.</span>
+            </div>
+            <button class="botao verde grande" type="submit">Criar conta</button>
+            <div class="aviso" role="status"></div>
+          </form>
+        </div>
+
+      </div>
+    </section>
   </main>
 
-  <script src="script.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

@@ -86,6 +86,69 @@
       </div>
     </section>
 
+    <!-- dashboard (exemplo de entrega) -->
+    <section class="secao" id="dashboard">
+      <div class="container">
+        <h2>Exemplo de dashboard</h2>
+        <p>Uma loja nos envia uma planilha Excel com as vendas do ano. Nós limpamos e organizamos os dados e entregamos um painel como este, que mostra as vendas por mês e sugere uma ação para o mês mais fraco. Os dados abaixo são fictícios.</p>
+
+        <div class="dashboard">
+          <h3>Vendas por mês: Loja Exemplo (dados fictícios)</h3>
+          <div class="indicadores" id="indicadores"></div>
+          <ul class="barras" id="barras" aria-label="Vendas por mês"></ul>
+          <div class="sugestao" id="sugestao"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- exemplo: excel para dashboard -->
+     <section class="secao" id="exemplo">
+      <div class="container">
+        <h2>Exemplo: do Excel ao dashboard</h2>
+        <p>A Casa Aurora, uma loja fictícia, nos enviou a planilha de vendas de 2025. Veja o que entregamos (dados ilustrativos).</p>
+
+        <div class="linha">
+          <div class="cartao passo">
+            <h3>1. Planilha recebida</h3>
+            <p>vendas-2025.xlsx, com 4.812 linhas, 3 abas e datas em formatos diferentes.</p>
+          </div>
+          <div class="cartao passo">
+            <h3>2. Tratamento</h3>
+            <p>Removemos 37 linhas duplicadas, padronizamos 112 datas e corrigimos 58 valores vazios.</p>
+          </div>
+          <div class="cartao passo">
+            <h3>3. Dashboard</h3>
+            <p>Vendas por mês, melhor e pior mês e uma sugestão de promoção.</p>
+          </div>
+        </div>
+
+        <div class="dash" aria-labelledby="dash-titulo">
+          <h3 id="dash-titulo">Painel de vendas 2025 · Casa Aurora</h3>
+
+          <div class="linha kpis">
+            <div class="kpi"><span>Total do ano</span><strong id="kpi-total"></strong></div>
+            <div class="kpi"><span>Média por mês</span><strong id="kpi-media"></strong></div>
+            <div class="kpi"><span id="kpi-melhor-nome"></span><strong id="kpi-melhor"></strong></div>
+            <div class="kpi pior"><span id="kpi-pior-nome"></span><strong id="kpi-pior"></strong></div>
+          </div>
+
+          <h4>Vendas por mês (R$ mil)</h4>
+          <div class="grafico" id="grafico" role="img"></div>
+          <div class="eixo" id="eixo" aria-hidden="true"></div>
+          <p class="legenda"><span class="amostra"></span> Mês de menor venda (barra listrada) &nbsp; <span class="amostra normal"></span> Demais meses</p>
+
+          <details>
+            <summary>Ver os dados em tabela</summary>
+            <table id="tabela"><thead><tr><th>Mês</th><th>Vendas (R$ mil)</th></tr></thead><tbody></tbody></table>
+          </details>
+
+          <div class="promocao" id="promocao"></div>
+        </div>
+
+        <a class="botao verde grande" href="#contato">Quero um painel assim</a>
+      </div>
+    </section>
+
     <!-- pesquisa (abas) -->
     <section class="secao" id="pesquisa">
       <div class="container">
